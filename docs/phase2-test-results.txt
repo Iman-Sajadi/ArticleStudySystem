@@ -1,0 +1,70 @@
+Phase 2 / Step 14 — reconstructed Step 3 v1.1 through Step 13 sources
+Node v22.16.0; 8/8 scripts passed, 58 PASS lines; 8/8 JS syntax checks passed.
+Not a direct clone; Django and full browser runs not executed here.
+
+--- tests/administration.test.cjs
+PASS R-01 totals and UTC monthly registrations
+PASS R-02 categories including zero and current additions
+PASS R-03 status counts and zero denominator
+PASS R-04 date filters, midnight boundary and invalid dates
+PASS account activation, preserved data and admin guards
+PASS category CRUD, uniqueness, reserved default and dependency protection
+PASS comment moderation, privacy and report isolation
+PASS pagination and empty state
+--- tests/articles.test.cjs
+PASS pagination
+PASS search and personal filters
+PASS duplicate detection
+PASS ownership and reference protection
+PASS validation and default category
+PASS file type and size limits
+PASS create article and library entry (schema unchanged)
+PASS independent library entry and admin edit
+PASS duplicate prevention and safe deletion
+--- tests/dashboard.test.cjs
+PASS user 1 { total: 11, queued: 4, reading: 4, finished: 3 } { summaries: 1, notes: 2, sent: 2, received: 0 } 27.27%
+PASS user 2 { total: 2, queued: 1, reading: 1, finished: 0 } { summaries: 1, notes: 1, sent: 0, received: 1 } 0.00%
+PASS user 3 { total: 1, queued: 0, reading: 0, finished: 1 } { summaries: 0, notes: 0, sent: 0, received: 1 } 100.00%
+PASS user 6 { total: 0, queued: 0, reading: 0, finished: 0 } { summaries: 0, notes: 0, sent: 0, received: 0 } 0.00%
+PASS sorting, isolation, read-only calculation, updates, revocation and newly added entry
+PASS effective share counts after account deactivation and reactivation
+--- tests/final-integration.test.cjs
+PASS SC-01 registration, duplicate validation, login, reload, logout
+PASS SC-02 article creation, normalized duplicate, edit, personal PDF metadata
+PASS SC-03 abstract search, filters, duplicate prevention, status and dashboard
+PASS SC-04 summary upsert, attachment metadata, note CRUD and dashboard
+PASS SC-05 permission, summary visibility, independent library, comment, section, rating
+PASS SC-06 revoke, owner-only retained comments, independent library and reactivation
+PASS SC-07 user management, categories, moderation and R-01–R-04
+PASS final cascade, independent data, safe deletion and unchanged JSON fixtures
+--- tests/library.test.cjs
+PASS personal library, pagination and empty state
+PASS search and combined filters
+PASS all reading transitions and independent status
+PASS ownership guards
+PASS URL and PDF validation
+PASS personal file and source updates, unchanged schema
+PASS cascade delete, independent library and retained public article
+PASS best-effort rollback on write failure
+--- tests/polish.test.cjs
+PASS catalog matches personal filter, new user and unchanged reading denominator
+PASS add/remove, new public article, duplicates and empty catalog
+PASS category order, subject count, reserved bucket and reassignment without data mutation
+PASS stricter link and category validation
+--- tests/sharing.test.cjs
+PASS sent/received lists and active access
+PASS permissions, summary visibility, privacy and direct URL guards
+PASS new share, unique pair, updates and invalid recipients
+PASS independent add, revocation and reactivation
+PASS comment CRUD, section labels and post-revocation guards
+PASS optional rating, unique per user, score validation
+PASS disabled account protection
+PASS library cascade and independent records
+--- tests/study.test.cjs
+PASS personal study and empty state
+PASS ownership and cross-entry note guards
+PASS single summary, create, update and schema
+PASS PDF and attachment validation
+PASS attachment replace and remove
+PASS note CRUD, independent users and ID retention
+PASS existing library cascade integration

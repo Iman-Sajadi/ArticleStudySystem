@@ -36,11 +36,12 @@ Note: do not use original LibraryEntry 1 for destructive tests unless using isol
 ## Seed baseline (fresh isolated storage, before adding test data)
 R-01 total 5, active 4, inactive 1; monthly UTC Oct=1, Nov=2, Dec=2 (2026). R-02 public articles 12, current entries 14, subject categories 5, uncategorized articles 1. R-03 queued 5, reading 5, finished 4, completion 28.57%. R-04 summaries 2, notes 3, active share records 2, comments 3. A library 11 = 4 queued + 4 reading + 3 finished, progress 27.27%, not in library 1. Live values change during tests.
 
-## Acceptance record (student completes after browser testing)
-- Actual test date / browser / viewport:
-- Commit tested:
-- SC-01–07 outcomes and evidence:
-- Remaining defects / limitations:
-- Final result: Pending browser verification.
+## Acceptance record — Step 13
+- Commit confirmed by student screenshot: `f04a90c` (`HEAD -> main`, `origin/main`).
+- Student reported completing the final tests without observing a problem. This is an overall acceptance report, not independent evidence for every individual row; the original row-level evidence remains unrecorded.
+- Browser/viewport and exact run date for each final case were not supplied.
+- Step 14 re-run: all eight Node test files passed on the reconstructed source (Node v22.16.0); 58 PASS lines; all eight JavaScript modules passed syntax checks. See `phase2-test-results.txt`.
+- Remaining limitations: frontend-only security, temporary file bytes, no backend API/storage. Clean clone and publication checks remain on the student's system.
+- Final result: student-reported acceptance of Step 13; delivery pending local repository review.
 
 The traceability matrix is `requirements-traceability.md`. Phase 2 ends after Step 14 delivery, including the independent PDF document, repository link and final README. Keep repository private until final review; do not publish secrets or non-fictional files/history.

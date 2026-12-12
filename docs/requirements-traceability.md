@@ -1,6 +1,6 @@
 # Phase 2 — Requirements traceability matrix
 
-ArticleStudySystem | Step 13 | JSON contract v1.1
+ArticleStudySystem | Phase 2 delivery | JSON contract v1.1
 
 Sources: final Phase 1 datasheet, §§2.3.5, 3.1–3.5, 4.1–4.2 (printed pp. 3–12); Phase 2 instructions, §§2–5 (printed pp. 3–6). Repository: https://github.com/Iman-Sajadi/ArticleStudySystem (private during development). This is the independent page-to-requirement document in Markdown; final PDF submission is Step 14. Use Case labels follow the Phase 1 diagram; optional FR-18/19 are extensions not drawn there. Owner and recipient are contextual permissions of Researcher, not account roles. All implementation claims below concern the frontend prototype, not real server authorization.
 
@@ -82,4 +82,4 @@ Logout is a header/sidebar operation, not a separate page (FR-02). Comment moder
 - JSON v1.1 unchanged; nine mock files. Integration tests assert IDs, references and uniqueness on exercised data and verify original fixture bytes unchanged. No backend models/REST API or extraction/Crossref/OCR in phase 2.
 - R-02 counts current library entries, not historical add events; R-04 uses record creation in inclusive UTC date range and current `is_active` flag, not historical state. Dashboard effective shares additionally require active users.
 
-See `final-testing.md` for procedure and evidence status. Final browser result must be recorded by the student; logic PASS is not a full end-to-end browser pass.
+See `final-testing.md` for procedure and evidence status. The student reported successful Step 13 acceptance at commit f04a90c; individual browser evidence is not independently verified. Logic PASS is not a full end-to-end browser pass.
