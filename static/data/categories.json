@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "name": "Computer Science",
+    "created_at": "2026-12-01T09:00:00Z",
+    "updated_at": "2026-12-01T09:00:00Z"
+  },
+  {
+    "id": 2,
+    "name": "Artificial Intelligence",
+    "created_at": "2026-12-01T09:00:00Z",
+    "updated_at": "2026-12-01T09:00:00Z"
+  },
+  {
+    "id": 3,
+    "name": "Information Security",
+    "created_at": "2026-12-01T09:00:00Z",
+    "updated_at": "2026-12-01T09:00:00Z"
+  },
+  {
+    "id": 4,
+    "name": "Web Development",
+    "created_at": "2026-12-01T09:00:00Z",
+    "updated_at": "2026-12-01T09:00:00Z"
+  },
+  {
+    "id": 5,
+    "name": "Uncategorized",
+    "created_at": "2026-12-01T09:00:00Z",
+    "updated_at": "2026-12-12T12:00:00Z"
+  },
+  {
+    "id": 6,
+    "name": "Data Science",
+    "created_at": "2026-12-12T12:00:00Z",
+    "updated_at": "2026-12-12T12:00:00Z"
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "library_entry_id": 1,
+    "content": "Demo summary written by researcher A.",
+    "attachment": {
+      "name": "demo-summary.txt",
+      "size_bytes": 120,
+      "content_type": "text/plain",
+      "url": null
+    },
+    "created_at": "2026-12-05T09:00:00Z",
+    "updated_at": "2026-12-06T09:00:00Z"
+  },
+  {
+    "id": 2,
+    "library_entry_id": 12,
+    "content": "Independent summary written by researcher B.",
+    "attachment": null,
+    "created_at": "2026-12-06T09:00:00Z",
+    "updated_at": "2026-12-06T09:00:00Z"
+  }
+]

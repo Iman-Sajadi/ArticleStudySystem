@@ -1,0 +1,176 @@
+[
+  {
+    "id": 1,
+    "title": "Machine Learning in Healthcare",
+    "authors": [
+      "Demo Author A",
+      "Demo Author B"
+    ],
+    "year": 2021,
+    "doi": "10.0000/mock.001",
+    "abstract": "Fictional article for frontend testing: Machine Learning in Healthcare.",
+    "category_id": 2,
+    "created_by": 1,
+    "created_at": "2026-12-01T09:00:00Z",
+    "updated_at": "2026-12-01T09:00:00Z"
+  },
+  {
+    "id": 2,
+    "title": "Cloud Computing Architectures",
+    "authors": [
+      "Demo Author C"
+    ],
+    "year": 2022,
+    "doi": "10.0000/mock.002",
+    "abstract": "Fictional article for frontend testing: Cloud Computing Architectures.",
+    "category_id": 1,
+    "created_by": 1,
+    "created_at": "2026-12-01T09:00:00Z",
+    "updated_at": "2026-12-01T09:00:00Z"
+  },
+  {
+    "id": 3,
+    "title": "Data Security in Distributed Systems",
+    "authors": [
+      "Demo Author A",
+      "Demo Author B"
+    ],
+    "year": 2023,
+    "doi": "10.0000/mock.003",
+    "abstract": "Fictional article for frontend testing: Data Security in Distributed Systems.",
+    "category_id": 3,
+    "created_by": 1,
+    "created_at": "2026-12-01T09:00:00Z",
+    "updated_at": "2026-12-01T09:00:00Z"
+  },
+  {
+    "id": 4,
+    "title": "Accessible Web Interfaces",
+    "authors": [
+      "Demo Author C"
+    ],
+    "year": 2024,
+    "doi": null,
+    "abstract": "Fictional article for frontend testing: Accessible Web Interfaces.",
+    "category_id": 4,
+    "created_by": 1,
+    "created_at": "2026-12-01T09:00:00Z",
+    "updated_at": "2026-12-01T09:00:00Z"
+  },
+  {
+    "id": 5,
+    "title": "Natural Language Processing Methods",
+    "authors": [
+      "Demo Author A",
+      "Demo Author B"
+    ],
+    "year": 2025,
+    "doi": "10.0000/mock.005",
+    "abstract": "Fictional article for frontend testing: Natural Language Processing Methods.",
+    "category_id": 2,
+    "created_by": 1,
+    "created_at": "2026-12-02T09:00:00Z",
+    "updated_at": "2026-12-02T09:00:00Z"
+  },
+  {
+    "id": 6,
+    "title": "Database Design Principles",
+    "authors": [
+      "Demo Author C"
+    ],
+    "year": 2020,
+    "doi": "10.0000/mock.006",
+    "abstract": "Fictional article for frontend testing: Database Design Principles.",
+    "category_id": 1,
+    "created_by": 1,
+    "created_at": "2026-12-02T09:00:00Z",
+    "updated_at": "2026-12-02T09:00:00Z"
+  },
+  {
+    "id": 7,
+    "title": "Network Security Fundamentals",
+    "authors": [
+      "Demo Author A",
+      "Demo Author B"
+    ],
+    "year": 2021,
+    "doi": "10.0000/mock.007",
+    "abstract": "Fictional article for frontend testing: Network Security Fundamentals.",
+    "category_id": 3,
+    "created_by": 1,
+    "created_at": "2026-12-02T09:00:00Z",
+    "updated_at": "2026-12-02T09:00:00Z"
+  },
+  {
+    "id": 8,
+    "title": "Human Computer Interaction",
+    "authors": [
+      "Demo Author C"
+    ],
+    "year": 2022,
+    "doi": null,
+    "abstract": "Fictional article for frontend testing: Human Computer Interaction.",
+    "category_id": 1,
+    "created_by": 1,
+    "created_at": "2026-12-02T09:00:00Z",
+    "updated_at": "2026-12-02T09:00:00Z"
+  },
+  {
+    "id": 9,
+    "title": "Software Testing Strategies",
+    "authors": [
+      "Demo Author A",
+      "Demo Author B"
+    ],
+    "year": 2023,
+    "doi": "10.0000/mock.009",
+    "abstract": "Fictional article for frontend testing: Software Testing Strategies.",
+    "category_id": 4,
+    "created_by": 1,
+    "created_at": "2026-12-03T09:00:00Z",
+    "updated_at": "2026-12-03T09:00:00Z"
+  },
+  {
+    "id": 10,
+    "title": "Responsible Artificial Intelligence",
+    "authors": [
+      "Demo Author C"
+    ],
+    "year": 2024,
+    "doi": "10.0000/mock.010",
+    "abstract": "Fictional article for frontend testing: Responsible Artificial Intelligence.",
+    "category_id": 2,
+    "created_by": 1,
+    "created_at": "2026-12-03T09:00:00Z",
+    "updated_at": "2026-12-03T09:00:00Z"
+  },
+  {
+    "id": 11,
+    "title": "Web Application Performance",
+    "authors": [
+      "Demo Author A",
+      "Demo Author B"
+    ],
+    "year": 2025,
+    "doi": "10.0000/mock.011",
+    "abstract": "Fictional article for frontend testing: Web Application Performance.",
+    "category_id": 4,
+    "created_by": 1,
+    "created_at": "2026-12-03T09:00:00Z",
+    "updated_at": "2026-12-03T09:00:00Z"
+  },
+  {
+    "id": 12,
+    "title": "Digital Libraries and Research Workflows",
+    "authors": [
+      "Demo Author C"
+    ],
+    "year": 2020,
+    "doi": null,
+    "abstract": "Fictional article for frontend testing: Digital Libraries and Research Workflows.",
+    "category_id": 5,
+    "created_by": 2,
+    "created_at": "2026-12-03T09:00:00Z",
+    "updated_at": "2026-12-12T12:00:00Z"
+  }
+]

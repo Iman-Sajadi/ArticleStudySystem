@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "library_entry_id": 1,
+    "content": "Private note A: examine the methodology.",
+    "created_at": "2026-12-06T09:00:00Z",
+    "updated_at": "2026-12-06T09:00:00Z"
+  },
+  {
+    "id": 2,
+    "library_entry_id": 1,
+    "content": "Private note A: review the limitations.",
+    "created_at": "2026-12-06T09:00:00Z",
+    "updated_at": "2026-12-06T09:00:00Z"
+  },
+  {
+    "id": 3,
+    "library_entry_id": 12,
+    "content": "Private note B: compare related work.",
+    "created_at": "2026-12-06T09:00:00Z",
+    "updated_at": "2026-12-06T09:00:00Z"
+  }
+]

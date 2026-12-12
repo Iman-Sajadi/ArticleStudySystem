@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "library_entry_id": 1,
+    "user_id": 1,
+    "content": "Which method is most relevant?",
+    "section": null,
+    "created_at": "2026-12-06T09:00:00Z",
+    "updated_at": "2026-12-06T09:00:00Z"
+  },
+  {
+    "id": 2,
+    "library_entry_id": 1,
+    "user_id": 2,
+    "content": "The methodology is worth reviewing.",
+    "section": null,
+    "created_at": "2026-12-06T09:00:00Z",
+    "updated_at": "2026-12-06T09:00:00Z"
+  },
+  {
+    "id": 3,
+    "library_entry_id": 2,
+    "user_id": 3,
+    "content": "This comment predates revocation.",
+    "section": null,
+    "created_at": "2026-12-06T09:00:00Z",
+    "updated_at": "2026-12-06T09:00:00Z"
+  }
+]
