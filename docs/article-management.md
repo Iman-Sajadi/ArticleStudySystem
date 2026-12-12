@@ -4,7 +4,7 @@ The existing JSON contract v1.1 and all 18 URL patterns are unchanged. Existing 
 
 ## Pages and requirements
 
-- P-05 `/articles/`: FR-05 catalog; title/author/DOI substring search (case-insensitive), category, year and personal reading-status filters, including not in library; 10 results per page sorted by title. Reset clears filters. Researcher sees only their own status.
+- P-05 `/articles/`: FR-05 catalog; title/author/DOI/abstract substring search (case-insensitive), category, year and personal reading-status filters, including not in library; 10 results per page sorted by title. Reset clears filters. Researcher sees only their own status.
 - P-06 `/articles/add/`: FR-03/04/06, SC-02. Upload PDF (default) or Manual entry; title, one or more authors (new line or semicolon), publication year (positive integer not in future), optional DOI, abstract (string, can be empty), category (Uncategorized by default), optional personal source HTTP(S) URL. New article automatically creates independent queued LibraryEntry. PDF/link belong to that LibraryEntry only.
 - P-06 `/articles/<article_id>/edit/`: BR-01; creator may edit public metadata only while no other current library references exist. An edit never changes personal file/link/status. Personal attachment replacement belongs to later library/detail steps.
 - P-08 `/articles/<article_id>/`: public metadata, allowed actions. Unknown IDs show a message. `/library/<entry_id>/` and `/sharing/<share_id>/` continue using placeholders until later steps.

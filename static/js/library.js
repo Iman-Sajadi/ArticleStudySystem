@@ -10,7 +10,7 @@
     function canTransition(from,to){return statuses.includes(from)&&statuses.includes(to)&&Math.abs(statuses.indexOf(from)-statuses.indexOf(to))<=1;}
     function catalog(data,user,filters={}){
         const q=norm(filters.q),cat=Number(filters.category),year=Number(filters.year);
-        const rows=allowed(user)?data.library_entries.filter(e=>e.user_id===user.id).map(entry=>({entry,article:data.articles.find(a=>a.id===entry.article_id)})).filter(({entry,article:a})=>a&&(!q||[a.title,...a.authors,a.doi].some(v=>norm(v).includes(q)))&&(!cat||a.category_id===cat)&&(!year||a.year===year)&&(!filters.status||entry.status===filters.status)).sort((a,b)=>a.article.title.localeCompare(b.article.title,'en')||a.entry.id-b.entry.id):[];
+        const rows=allowed(user)?data.library_entries.filter(e=>e.user_id===user.id).map(entry=>({entry,article:data.articles.find(a=>a.id===entry.article_id)})).filter(({entry,article:a})=>a&&(!q||[a.title,...a.authors,a.doi,a.abstract].some(v=>norm(v).includes(q)))&&(!cat||a.category_id===cat)&&(!year||a.year===year)&&(!filters.status||entry.status===filters.status)).sort((a,b)=>a.article.title.localeCompare(b.article.title,'en')||a.entry.id-b.entry.id):[];
         const pages=Math.max(1,Math.ceil(rows.length/10)),page=Math.min(pages,Math.max(1,Math.trunc(Number(filters.page)||1)));
         return {rows:rows.slice((page-1)*10,page*10),count:rows.length,pages,page};
     }

@@ -3,7 +3,7 @@
 The existing JSON contract v1.1 remains unchanged. This is a browser-only prototype, not actual authentication, storage or authorization. Use fictional data only.
 
 ## Routes and responsibilities
-- `/library/`: personal list, search (title, author, DOI), category/year/status filters, ten records per page; title order then entry ID. Empty library and no matches are distinct states.
+- `/library/`: personal list, search (title, author, DOI, abstract), category/year/status filters, ten records per page; title order then entry ID. Empty library and no matches are distinct states.
 - `/library/<entry_id>/`: personal record, public metadata, reading status, personal source link and file metadata. Existing URL name `library_detail` remains; the route now renders `library/library_detail.html` instead of the shared placeholder. Public article and shared detail routes remain unchanged.
 - Both pages use `DemoAuth.currentUser()` and `MockStore` from previous steps. All data operations check active researcher and entry ownership. Direct access to another person's ID returns a generic not-found/access-denied message. This is a simulation only.
 

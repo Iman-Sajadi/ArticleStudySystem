@@ -19,7 +19,7 @@
         const q = norm(filters.q), cat = Number(filters.category), year = Number(filters.year);
         const rows = data.articles.filter(a => {
             const e = ownEntry(data.library_entries,user,a.id);
-            return (!q || [a.title,...a.authors,a.doi].some(v=>norm(v).includes(q))) && (!cat || a.category_id===cat) && (!year || a.year===year) && (!filters.status || (filters.status==='not_added' ? !e : e?.status===filters.status));
+            return (!q || [a.title,...a.authors,a.doi,a.abstract].some(v=>norm(v).includes(q))) && (!cat || a.category_id===cat) && (!year || a.year===year) && (!filters.status || (filters.status==='not_added' ? !e : e?.status===filters.status));
         }).sort((a,b) => a.title.localeCompare(b.title,'en') || a.id-b.id);
         const pages=Math.max(1,Math.ceil(rows.length/PAGE_SIZE));
         const page=Math.min(pages,Math.max(1,Number(filters.page)||1));

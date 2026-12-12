@@ -25,3 +25,6 @@ Frontend simulation only. FR-11–14 and SC-05/06 are the core requirements; FR-
 4. C adds article from sharing/2 if not already in library. New queued independent entry; repeat does not create duplicates. A revokes share 2; C cannot open it but independent library remains. A can still see the discussion. A reactivates same share ID, then C regains access.
 5. A/B rating 1–5; edit own score; no duplicate. C View cannot rate. Test mobile width 360 and console. Keep sample entries for Step 11.
 6. Run `python manage.py check`, `findstatic css/sharing.css`, `findstatic js/sharing.js`. Optional Node test `node tests/sharing.test.cjs` from root; Node not required for Django/browser.
+
+## Step 13 clarification (SC-06)
+Revoked recipients’ previous comments remain visible to the owner and administrative moderation, but are hidden from other recipients while the author’s share is revoked. Reactivation makes them visible again. Stored comments and report counts are unchanged by revocation.
