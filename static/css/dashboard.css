@@ -7,6 +7,7 @@
 .dashboard-queued { border-top-color: var(--status-queued); }
 .dashboard-reading { border-top-color: var(--status-reading); }
 .dashboard-finished { border-top-color: var(--status-finished); }
+.dashboard-not-added { border-top-color: #64748b; }
 .dashboard-progress { height: .85rem; background: #e2e8f0; }
 .dashboard-progress .progress-bar { background: var(--app-primary-dark); }
 .dashboard-distribution { display: flex; height: 1rem; background: #e2e8f0; overflow: hidden; border-radius: .5rem; }

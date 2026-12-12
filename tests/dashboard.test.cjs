@@ -16,6 +16,7 @@ const snapshot = JSON.stringify(data);
 for (const [id, counts, overview, percent] of expectations) {
     const model = buildDashboard(id, data);
     assert.deepEqual(model.counts, counts);
+    assert.deepEqual(model.catalog,{unique:12,notAdded:12-counts.total});
     assert.deepEqual(model.overview, overview);
     assert.equal(model.percent, percent);
     assert.equal(model.recent.length, Math.min(5, counts.total));

@@ -30,3 +30,6 @@ No real authentication, file reading, API, database or mutation operations in th
 
 ## Step 11 integration
 Active shares sent/received now require both owner and recipient to be active researcher accounts, in addition to the Share is_active flag. Deactivation preserves stored records; access resumes when both accounts are active unless the share was explicitly revoked. R-04 intentionally counts the stored active flag of records created in range (see administration-and-reports.md).
+
+## Step 12 update
+Article catalog is a separate dashboard section. Unique articles = count of distinct public Article IDs; Not in my library = public IDs absent from the current user's LibraryEntry.article_id set. No change to personal reading statuses or completion denominator. The link opens Articles with `status=not_added`; the Reset button restores all filters. Initial fixtures: A 1, B 10, C 11, new user 12 not added. No data migration.

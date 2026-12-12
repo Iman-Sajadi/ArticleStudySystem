@@ -36,6 +36,13 @@
                 <div class="col"><div class="app-card dashboard-stat dashboard-finished h-100 p-3"><span class="text-secondary">Finished</span><strong id="stat-finished">0</strong><small class="text-secondary">Completed articles</small></div></div>
             </div>
         </section>
+        <section class="mb-4" aria-labelledby="catalog-heading">
+            <h2 class="h5 mb-3" id="catalog-heading">Article catalog</h2>
+            <div class="row row-cols-1 row-cols-sm-2 g-3">
+                <div class="col"><div class="app-card dashboard-stat h-100 p-3"><span class="text-secondary">Unique articles</span><strong id="stat-catalog-unique">0</strong><small class="text-secondary">Available in the catalog</small><a class="small mt-auto" href="{% url 'article_list' %}">Browse catalog</a></div></div>
+                <div class="col"><div class="app-card dashboard-stat dashboard-not-added h-100 p-3"><span class="text-secondary">Not in my library</span><strong id="stat-catalog-not-added">0</strong><small class="text-secondary">Available to add</small><a class="small mt-auto" href="{% url 'article_list' %}?status=not_added">Browse articles not in my library</a></div></div>
+            </div>
+        </section>
         <div class="row g-3 mb-4">
             <section class="col-xl-7" aria-labelledby="progress-heading">
                 <div class="app-card p-4 h-100">
@@ -81,7 +88,7 @@
                 </div>
             </section>
         </div>
-        <p class="small text-secondary mt-4 mb-0">Frontend demo · Fictional data only. Linked research pages are completed in later steps.</p>
+        <p class="small text-secondary mt-4 mb-0">Frontend demo · Fictional data only. Files are previewed locally; no real backend authentication or storage.</p>
     </div>
 </section>
 {% endblock %}

@@ -12,6 +12,8 @@
         const entries = new Map(data.library_entries.map(entry => [entry.id, entry]));
         const mine = data.library_entries.filter(entry => entry.user_id === userId);
         const ownIds = new Set(mine.map(entry => entry.id));
+        const ownArticleIds = new Set(mine.map(entry => entry.article_id));
+        const catalog = {unique: articles.size, notAdded: [...articles.keys()].filter(id => !ownArticleIds.has(id)).length};
         const own = records => records.filter(record => ownIds.has(record.library_entry_id));
         const activeUsers = new Set(data.users.filter(u => u.role === 'researcher' && u.is_active === true).map(u => u.id));
         const activeShares = data.shares.filter(share => share.is_active === true && activeUsers.has(entries.get(share.library_entry_id)?.user_id) && activeUsers.has(share.recipient_id));
@@ -40,7 +42,7 @@
         addActivity(own(data.shares), 'share', record => record.library_entry_id, record => record.is_active ? 'Outgoing share updated' : 'Outgoing share revoked');
         addActivity(data.comments.filter(record => record.user_id === userId && visibleIds.has(record.library_entry_id)), 'comment', record => record.library_entry_id, 'Comment saved');
         activity.sort((a,b) => newest(a,b) || a.kind.localeCompare(b.kind));
-        return {counts, percent, overview:{summaries: summaries.length, notes: notes.length, sent: sent.length, received: received.length}, recent, activity: activity.slice(0, 5)};
+        return {counts, catalog, percent, overview:{summaries: summaries.length, notes: notes.length, sent: sent.length, received: received.length}, recent, activity: activity.slice(0, 5)};
     }
 
     // Export pure calculation for repeatable Node tests without any browser storage.
@@ -63,6 +65,8 @@
     }
     function render(user, model) {
         text('dashboard-username', user.username);
+        text('stat-catalog-unique', model.catalog.unique);
+        text('stat-catalog-not-added', model.catalog.notAdded);
         for (const [key, count] of Object.entries(model.counts)) text('stat-' + key, count);
         for (const [key, count] of Object.entries(model.overview)) text('stat-' + key, count);
         text('progress-percent', formatPercent(model.percent));

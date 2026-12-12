@@ -8,14 +8,14 @@
     <div id="auth-message" role="alert" hidden></div>
     <form id="login-form" method="post" novalidate autocomplete="off">
         <fieldset disabled>
-            <div class="mb-3"><label class="form-label" for="username">Username</label><input class="form-control" id="username" name="username" maxlength="150" autocomplete="off" required><div class="invalid-feedback" data-error="username"></div></div>
+            <div class="mb-3"><label class="form-label" for="username">Username</label><input class="form-control" id="username" name="username" aria-describedby="error-username" maxlength="150" autocomplete="off" required><div class="invalid-feedback" id="error-username" data-error="username" aria-live="polite"></div></div>
             
-            <div class="mb-3"><label class="form-label" for="password">Demo password</label><input class="form-control" id="password" name="password" type="password" autocomplete="off" required><div class="invalid-feedback" data-error="password"></div><div class="form-check mt-2"><input class="form-check-input" type="checkbox" id="show-password"><label class="form-check-label" for="show-password">Show password</label></div></div>
+            <div class="mb-3"><label class="form-label" for="password">Demo password</label><input class="form-control" id="password" name="password" aria-describedby="error-password" type="password" autocomplete="off" required><div class="invalid-feedback" id="error-password" data-error="password" aria-live="polite"></div><div class="form-check mt-2"><input class="form-check-input" type="checkbox" id="show-password"><label class="form-check-label" for="show-password">Show password</label></div></div>
             
             <button type="submit" class="btn btn-primary w-100">Sign in</button>
         </fieldset>
     </form>
     <p class="mt-4 mb-0 text-center small">New to ArticleStudy? <a href="{% url 'register' %}">Create account</a></p>
-    <details class="mt-4"><summary class="fw-semibold">Demo accounts</summary><div class="table-responsive mt-2"><table class="table table-sm mb-0"><thead><tr><th scope="col">Username</th><th scope="col">Role</th><th scope="col">Status</th></tr></thead><tbody><tr><td>researcher_a</td><td>Researcher</td><td>Active</td></tr><tr><td>researcher_b</td><td>Researcher</td><td>Active</td></tr><tr><td>researcher_c</td><td>Researcher</td><td>Active</td></tr><tr><td>demo_admin</td><td>Admin</td><td>Active</td></tr><tr><td>inactive_user</td><td>Researcher</td><td>Inactive</td></tr></tbody></table></div></details>
+    <details class="mt-4"><summary class="fw-semibold">Demo accounts</summary><div class="table-responsive mt-2"><table class="table table-sm mb-0"><thead><tr><th scope="col">Username</th><th scope="col">Role</th><th scope="col">Initial status</th></tr></thead><tbody><tr><td>researcher_a</td><td>Researcher</td><td>Active</td></tr><tr><td>researcher_b</td><td>Researcher</td><td>Active</td></tr><tr><td>researcher_c</td><td>Researcher</td><td>Active</td></tr><tr><td>demo_admin</td><td>Admin</td><td>Active</td></tr><tr><td>inactive_user</td><td>Researcher</td><td>Inactive</td></tr></tbody></table></div></details>
 </section>
 {% endblock %}

@@ -1,0 +1,31 @@
+/* Step 12 — shared responsive and accessibility refinements. */
+.app-shell, .app-content, .app-card, .content-wrap, .row > *, .app-card .d-flex > *, .workspace-user { min-width: 0; }
+.app-content, .workspace-user, .app-sidebar, .app-footer { overflow-wrap: anywhere; }
+.app-content .btn, .app-header .btn { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.app-content .form-control, .app-content .form-select, .app-content fieldset { min-width: 0; max-width: 100%; }
+.app-content iframe { max-width: 100%; }
+.brand-mark { flex-shrink: 0; }
+.workspace-user { max-width: 45%; }
+.app-content a:not(.btn):not(.nav-link) { color: var(--app-primary-dark); }
+.app-content .form-control:focus, .app-content .form-select:focus, .app-content .form-check-input:focus { border-color: var(--app-primary-dark); box-shadow: 0 0 0 .2rem rgba(21,94,117,.18); }
+.app-content .form-check-input:checked { background-color: var(--app-primary-dark); border-color: var(--app-primary-dark); }
+.app-content .form-control.is-invalid:focus { border-color: #b02a37; box-shadow: 0 0 0 .2rem rgba(176,42,55,.15); }
+.app-content .btn:focus-visible, .app-header .btn:focus-visible { outline: 2px solid var(--app-primary-dark); outline-offset: 3px; }
+.app-content .btn:disabled { opacity: .65; }
+.app-content [role="alert"], .app-content [role="status"] { overflow-wrap: anywhere; }
+.app-content textarea { resize: vertical; }
+#study-tabs { flex-wrap: wrap; }
+#study-tabs .nav-link { padding-inline: .65rem; }
+@media (max-width: 575.98px) {
+    .content-wrap { padding-inline: .875rem; }
+    .app-content .app-card.p-4, .app-content .app-card.p-5 { padding: 1rem !important; }
+    .workspace-header .workspace-user { flex-basis: 100%; max-width: 100%; margin-left: 0 !important; text-align: left !important; }
+    .workspace-header .brand { min-width: 0; }
+    .app-content .btn, .app-content .form-control, .app-content .form-select { min-height: 44px; }
+    .app-content .form-control, .app-content .form-select { font-size: 1rem; }
+    .app-content nav[aria-label$="pages"] { flex-wrap: wrap; }
+    .study-frame { height: 420px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .app-content *, .app-sidebar *, .app-sidebar, .app-header * { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}

@@ -3,6 +3,8 @@
 .admin-stat-value { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; }
 .admin-bar-track { height: .75rem; background: #e2e8f0; border-radius: .4rem; overflow: hidden; }
 .admin-bar-fill { height: 100%; background: var(--app-primary-dark); }
+.admin-bar-uncategorized { background: #64748b; }
+.admin-default-row { border-top: 1px solid var(--app-border); padding-top: .75rem; }
 .admin-row { border: 1px solid var(--app-border); border-radius: .65rem; background: #fff; padding: 1rem; }
 .admin-row p { white-space: pre-wrap; }
 .admin-status { font-weight: 600; }
