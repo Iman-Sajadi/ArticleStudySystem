@@ -1,0 +1,27 @@
+<aside class="offcanvas-lg offcanvas-start app-sidebar" tabindex="-1" id="appSidebar" aria-labelledby="sidebarLabel" data-bs-theme="dark">
+    <div class="offcanvas-header">
+        <h2 class="offcanvas-title h5" id="sidebarLabel">Navigation</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#appSidebar" aria-label="Close navigation"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column p-3 p-lg-4">
+        <p class="sidebar-label">{% if layout_area == 'admin' %}ADMINISTRATION{% else %}RESEARCH WORKSPACE{% endif %}</p>
+        <nav class="nav nav-pills flex-column gap-1" aria-label="Workspace navigation">
+            {% if layout_area == 'admin' %}
+                {% include 'components/nav_item.html' with nav_key='overview' route='management' label='Overview' %}
+                {% include 'components/nav_item.html' with nav_key='users' route='manage_users' label='Manage users' %}
+                {% include 'components/nav_item.html' with nav_key='categories' route='manage_categories' label='Categories' %}
+                {% include 'components/nav_item.html' with nav_key='articles' route='manage_articles' label='Article metadata' %}
+                {% include 'components/nav_item.html' with nav_key='reports' route='manage_reports' label='Reports' %}
+            {% else %}
+                {% include 'components/nav_item.html' with nav_key='dashboard' route='dashboard' label='Dashboard' %}
+                {% include 'components/nav_item.html' with nav_key='articles' route='article_list' label='Articles' %}
+                {% include 'components/nav_item.html' with nav_key='library' route='my_library' label='My library' %}
+                {% include 'components/nav_item.html' with nav_key='sharing' route='shared_articles' label='Shared articles' %}
+            {% endif %}
+        </nav>
+        <div class="sidebar-exit mt-4 pt-3 border-top">
+            <a href="{% url 'home' %}" class="nav-link px-3 py-2">Exit preview</a>
+            <p class="small mt-3 mb-0">Frontend demo only</p>
+        </div>
+    </div>
+</aside>

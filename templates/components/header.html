@@ -1,0 +1,13 @@
+<header class="app-header border-bottom bg-white">
+    {% if layout_area == 'public' %}
+        {% include 'components/navbar.html' %}
+    {% else %}
+        <div class="container-fluid header-inner d-flex align-items-center gap-3 py-3">
+            <button type="button" class="btn btn-outline-secondary d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#appSidebar" aria-controls="appSidebar" aria-label="Open navigation">☰</button>
+            <a class="brand" href="{% if layout_area == 'admin' %}{% url 'management' %}{% else %}{% url 'dashboard' %}{% endif %}">
+                <span class="brand-mark" aria-hidden="true">AS</span><span>ArticleStudy</span>
+            </a>
+            <span class="ms-auto small text-secondary text-end">{% if layout_area == 'admin' %}Admin{% else %}Researcher{% endif %} preview</span>
+        </div>
+    {% endif %}
+</header>

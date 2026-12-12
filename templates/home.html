@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="home-preview app-card p-4 p-md-5 mb-4">
+    <p class="eyebrow mb-3">Scientific research workspace</p>
+    <h1 class="display-6 fw-bold">Read, organize and review scientific articles.</h1>
+    <p class="lead text-secondary">A single workspace for your personal library, summaries, notes and collaboration.</p>
+    <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-primary" href="{% url 'register' %}">Create account</a>
+        <a class="btn btn-outline-primary" href="{% url 'login' %}">Sign in</a>
+    </div>
+</section>
+<section aria-labelledby="preview-title" class="app-card p-4">
+    <h2 id="preview-title" class="h5">Temporary navigation previews</h2>
+    <p class="text-secondary">Step 4 only: explore the two workspace layouts without signing in. These links do not grant any real account access and will be removed when demo authentication is added.</p>
+    <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-outline-primary" href="{% url 'dashboard' %}">Researcher preview</a>
+        <a class="btn btn-outline-secondary" href="{% url 'management' %}">Admin preview</a>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,13 @@
+<nav class="navbar navbar-expand-lg" aria-label="Public navigation">
+    <div class="container header-inner py-2">
+        <a class="brand" href="{% url 'home' %}"><span class="brand-mark" aria-hidden="true">AS</span><span>ArticleStudy</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#publicNav" aria-controls="publicNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="publicNav">
+            <div class="navbar-nav ms-auto gap-lg-2 align-items-lg-center pt-3 pt-lg-0">
+                <a class="nav-link {% if active_nav == 'home' %}active{% endif %}" {% if active_nav == 'home' %}aria-current="page"{% endif %} href="{% url 'home' %}">Home</a>
+                <a class="nav-link {% if active_nav == 'login' %}active{% endif %}" {% if active_nav == 'login' %}aria-current="page"{% endif %} href="{% url 'login' %}">Sign in</a>
+                <a class="btn btn-primary {% if active_nav == 'register' %}active{% endif %}" {% if active_nav == 'register' %}aria-current="page"{% endif %} href="{% url 'register' %}">Create account</a>
+            </div>
+        </div>
+    </div>
+</nav>
