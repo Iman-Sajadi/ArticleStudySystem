@@ -1,0 +1,32 @@
+#research-dashboard { --status-queued: #b45309; --status-reading: #155e75; --status-finished: #15803d; }
+.dashboard-welcome { border-top: 4px solid var(--app-primary); }
+.dashboard-heading > div, .dashboard-list li > div { min-width: 0; overflow-wrap: anywhere; }
+#dashboard-username { overflow-wrap: anywhere; }
+.dashboard-stat { border-top: 3px solid var(--app-primary); display: flex; flex-direction: column; gap: .35rem; }
+.dashboard-stat strong { font-size: 2rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.dashboard-queued { border-top-color: var(--status-queued); }
+.dashboard-reading { border-top-color: var(--status-reading); }
+.dashboard-finished { border-top-color: var(--status-finished); }
+.dashboard-progress { height: .85rem; background: #e2e8f0; }
+.dashboard-progress .progress-bar { background: var(--app-primary-dark); }
+.dashboard-distribution { display: flex; height: 1rem; background: #e2e8f0; overflow: hidden; border-radius: .5rem; }
+.dashboard-distribution span { display: block; width: 0; flex-shrink: 0; }
+.segment-queued { background: var(--status-queued); }
+.segment-reading { background: var(--status-reading); }
+.segment-finished { background: var(--status-finished); }
+.dashboard-legend { display: flex; flex-wrap: wrap; gap: .75rem 1rem; font-size: .85rem; }
+.dashboard-legend span { display: inline-flex; align-items: center; gap: .3rem; }
+.dashboard-legend i { width: .65rem; height: .65rem; border-radius: .2rem; }
+.dashboard-overview > div { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: .8rem 0; border-bottom: 1px solid var(--app-border); }
+.dashboard-overview > div:last-child { border-bottom: 0; }
+.dashboard-overview dt { font-weight: 400; }
+.dashboard-overview dd { margin: 0; font-size: 1.25rem; font-weight: 700; }
+.dashboard-list li { padding: .85rem 0; border-bottom: 1px solid var(--app-border); display: flex; flex-wrap: wrap; gap: .5rem; align-items: flex-start; justify-content: space-between; }
+.dashboard-list li:last-child { border-bottom: 0; }
+.dashboard-list li > div { flex: 1 1 10rem; }
+.dashboard-list a, #research-dashboard a:not(.btn) { color: var(--app-primary-dark); }
+.dashboard-status { display: inline-block; font-size: .75rem; font-weight: 600; padding: .3rem .6rem; border-radius: .4rem; white-space: nowrap; }
+.dashboard-status.queued { color: #92400e; background: #fef3c7; }
+.dashboard-status.reading { color: #155e75; background: #cffafe; }
+.dashboard-status.finished { color: #166534; background: #dcfce7; }
+.dashboard-empty { border: 1px dashed #cbd5e1; border-radius: .65rem; background: var(--app-background); }

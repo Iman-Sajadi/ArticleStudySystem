@@ -1,4 +1,88 @@
 {% extends 'base.html' %}
+{% load static %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">{% endblock %}
 {% block content %}
-    {% include 'components/page_placeholder.html' %}
+<section id="research-dashboard" data-entry-url="{% url 'library_detail' 0 %}" aria-labelledby="dashboard-heading">
+    <div class="dashboard-heading mb-4 d-flex flex-wrap justify-content-between align-items-start gap-3">
+        <div>
+            <p class="eyebrow mb-2">Research workspace</p>
+            <h1 class="h2 fw-bold" id="dashboard-heading">Dashboard</h1>
+            <p class="text-secondary mb-0">Your personal reading overview.</p>
+        </div>
+        <a href="{% url 'article_add' %}" class="btn btn-primary">+ Add article</a>
+    </div>
+    <div id="dashboard-loading" class="app-card p-4" role="status">Loading your reading overview…</div>
+    <div id="dashboard-error" class="alert alert-danger" role="alert" hidden>
+        <p class="mb-2">Could not load your reading overview. Check your connection or demo browser storage, then retry.</p>
+        <button id="dashboard-retry" type="button" class="btn btn-outline-danger btn-sm">Retry</button>
+    </div>
+    <div id="dashboard-content" hidden>
+        <section class="app-card dashboard-welcome p-4 mb-4" aria-label="Welcome">
+            <p class="eyebrow mb-2">Your workspace</p>
+            <h2 class="h4 fw-bold mb-2">Welcome, <span id="dashboard-username"></span>!</h2>
+            <p class="text-secondary mb-3">Keep track of your reading and research in one place.</p>
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-outline-primary" href="{% url 'article_list' %}">Browse articles</a>
+                <a class="btn btn-outline-primary" href="{% url 'my_library' %}">My library</a>
+                <a class="btn btn-outline-primary" href="{% url 'shared_articles' %}">Shared articles</a>
+            </div>
+        </section>
+        <section class="mb-4" aria-labelledby="reading-heading">
+            <h2 class="h5 mb-3" id="reading-heading">Reading statistics</h2>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-3">
+                <div class="col"><div class="app-card dashboard-stat h-100 p-3"><span class="text-secondary">Total articles</span><strong id="stat-total">0</strong><small class="text-secondary">In your library</small></div></div>
+                <div class="col"><div class="app-card dashboard-stat dashboard-queued h-100 p-3"><span class="text-secondary">Queued</span><strong id="stat-queued">0</strong><small class="text-secondary">Waiting to be read</small></div></div>
+                <div class="col"><div class="app-card dashboard-stat dashboard-reading h-100 p-3"><span class="text-secondary">Reading</span><strong id="stat-reading">0</strong><small class="text-secondary">In progress</small></div></div>
+                <div class="col"><div class="app-card dashboard-stat dashboard-finished h-100 p-3"><span class="text-secondary">Finished</span><strong id="stat-finished">0</strong><small class="text-secondary">Completed articles</small></div></div>
+            </div>
+        </section>
+        <div class="row g-3 mb-4">
+            <section class="col-xl-7" aria-labelledby="progress-heading">
+                <div class="app-card p-4 h-100">
+                    <h2 id="progress-heading" class="h5 mb-3">Reading progress</h2>
+                    <div class="d-flex justify-content-between align-items-baseline gap-2 mb-2"><span id="progress-description" class="text-secondary small"></span><strong id="progress-percent" class="fs-4">0%</strong></div>
+                    <div id="completion-progress" class="progress dashboard-progress" role="progressbar" aria-label="Reading completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="completion-bar" class="progress-bar"></div></div>
+                    <h3 class="h6 mt-4 mb-2">Reading status distribution</h3>
+                    <div id="distribution" class="dashboard-distribution" role="img" aria-label="No articles"><span id="distribution-queued" class="segment-queued"></span><span id="distribution-reading" class="segment-reading"></span><span id="distribution-finished" class="segment-finished"></span></div>
+                    <div class="dashboard-legend mt-3">
+                        <span><i class="segment-queued" aria-hidden="true"></i>Queued <strong id="legend-queued">0</strong></span>
+                        <span><i class="segment-reading" aria-hidden="true"></i>Reading <strong id="legend-reading">0</strong></span>
+                        <span><i class="segment-finished" aria-hidden="true"></i>Finished <strong id="legend-finished">0</strong></span>
+                    </div>
+                </div>
+            </section>
+            <section class="col-xl-5" aria-labelledby="overview-heading">
+                <div class="app-card p-4 h-100">
+                    <h2 id="overview-heading" class="h5 mb-3">Research overview</h2>
+                    <dl class="dashboard-overview mb-0">
+                        <div><dt>My summaries</dt><dd id="stat-summaries">0</dd></div>
+                        <div><dt>My private notes</dt><dd id="stat-notes">0</dd></div>
+                        <div><dt>Active shares sent</dt><dd id="stat-sent">0</dd></div>
+                        <div><dt>Active shares received</dt><dd id="stat-received">0</dd></div>
+                    </dl>
+                </div>
+            </section>
+        </div>
+        <div class="row g-3">
+            <section class="col-xl-7" aria-labelledby="recent-heading">
+                <div class="app-card p-4 h-100">
+                    <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-3"><h2 id="recent-heading" class="h5 mb-0">Recent articles</h2><a href="{% url 'my_library' %}">View library</a></div>
+                    <p class="small text-secondary">Your five most recently added library entries.</p>
+                    <div id="recent-empty" class="dashboard-empty p-3" hidden><p class="fw-semibold mb-1">Your library is empty.</p><p class="text-secondary small">Add your first article to start tracking your reading.</p><a class="btn btn-primary btn-sm" href="{% url 'article_add' %}">Add article</a></div>
+                    <ul id="recent-articles" class="dashboard-list list-unstyled mb-0"></ul>
+                </div>
+            </section>
+            <section class="col-xl-5" aria-labelledby="activity-heading">
+                <div class="app-card p-4 h-100">
+                    <h2 id="activity-heading" class="h5 mb-3">Recent activity</h2>
+                    <p class="small text-secondary">Latest updates from your current records, not a full activity history.</p>
+                    <p id="activity-empty" class="dashboard-empty p-3 text-secondary mb-0" hidden>No activity to show yet.</p>
+                    <ul id="recent-activity" class="dashboard-list list-unstyled mb-0"></ul>
+                </div>
+            </section>
+        </div>
+        <p class="small text-secondary mt-4 mb-0">Frontend demo · Fictional data only. Linked research pages are completed in later steps.</p>
+    </div>
+</section>
 {% endblock %}
+{% block extra_js %}<script defer src="{% static 'js/dashboard.js' %}"></script>{% endblock %}
