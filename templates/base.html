@@ -1,15 +1,20 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-layout-area="{{ layout_area }}" data-active-nav="{{ active_nav }}" data-home-url="{% url 'home' %}" data-login-url="{% url 'login' %}" data-dashboard-url="{% url 'dashboard' %}" data-admin-url="{% url 'management' %}" data-data-url="{% static 'data/' %}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ page_title|default:"Home" }} | ArticleStudy</title>
     <link rel="stylesheet" href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}">
     <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+    <script defer src="{% static 'js/mock_store.js' %}"></script>
+    <script defer src="{% static 'js/auth.js' %}"></script>
     {% block extra_css %}{% endblock %}
 </head>
 <body class="d-flex flex-column min-vh-100">
+    <noscript><div class="alert alert-warning m-3">Enable JavaScript to use this frontend demo.</div></noscript>
+    <div id="auth-gate" class="alert alert-info m-3" role="status">Checking demo session…</div>
     <a class="visually-hidden-focusable skip-link" href="#main-content">Skip to content</a>
     {% include 'components/header.html' %}
     <div class="app-shell d-lg-flex flex-grow-1">

@@ -1,4 +1,21 @@
 {% extends 'base.html' %}
 {% block content %}
-    {% include 'components/page_placeholder.html' %}
+<section class="app-card auth-card p-4 p-md-5 mx-auto" aria-labelledby="auth-title">
+    <p class="eyebrow">Research workspace</p>
+    <h1 id="auth-title" class="h2 fw-bold">Sign in</h1>
+    <p class="text-secondary">Access your demo workspace.</p>
+    <div class="alert alert-info small">Demo only — use fictional information and the shared password <strong>Demo1234</strong>. Do not enter a real password. No real authentication is performed.</div>
+    <div id="auth-message" role="alert" hidden></div>
+    <form id="login-form" method="post" novalidate autocomplete="off">
+        <fieldset disabled>
+            <div class="mb-3"><label class="form-label" for="username">Username</label><input class="form-control" id="username" name="username" maxlength="150" autocomplete="off" required><div class="invalid-feedback" data-error="username"></div></div>
+            
+            <div class="mb-3"><label class="form-label" for="password">Demo password</label><input class="form-control" id="password" name="password" type="password" autocomplete="off" required><div class="invalid-feedback" data-error="password"></div><div class="form-check mt-2"><input class="form-check-input" type="checkbox" id="show-password"><label class="form-check-label" for="show-password">Show password</label></div></div>
+            
+            <button type="submit" class="btn btn-primary w-100">Sign in</button>
+        </fieldset>
+    </form>
+    <p class="mt-4 mb-0 text-center small">New to ArticleStudy? <a href="{% url 'register' %}">Create account</a></p>
+    <details class="mt-4"><summary class="fw-semibold">Demo accounts</summary><div class="table-responsive mt-2"><table class="table table-sm mb-0"><thead><tr><th scope="col">Username</th><th scope="col">Role</th><th scope="col">Status</th></tr></thead><tbody><tr><td>researcher_a</td><td>Researcher</td><td>Active</td></tr><tr><td>researcher_b</td><td>Researcher</td><td>Active</td></tr><tr><td>researcher_c</td><td>Researcher</td><td>Active</td></tr><tr><td>demo_admin</td><td>Admin</td><td>Active</td></tr><tr><td>inactive_user</td><td>Researcher</td><td>Inactive</td></tr></tbody></table></div></details>
+</section>
 {% endblock %}

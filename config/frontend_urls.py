@@ -22,8 +22,8 @@ def link(label, name, pk=None):
 
 urlpatterns = [
     path("", preview("home.html", "Home", "A workspace for scientific reading and research.", active="home"), name="home"),
-    path("register/", preview("accounts/register.html", "Create account", "Registration will be implemented in Step 5.", active="register", links=[link("Sign in", "login")]), name="register"),
-    path("login/", preview("accounts/login.html", "Sign in", "The demo sign-in form will be implemented in Step 5.", active="login", links=[link("Create account", "register")]), name="login"),
+    path("register/", preview("accounts/register.html", "Create account", "Create a demo researcher account.", active="register", links=[link("Sign in", "login")]), name="register"),
+    path("login/", preview("accounts/login.html", "Sign in", "Access your demo workspace.", active="login", links=[link("Create account", "register")]), name="login"),
     path("dashboard/", preview("dashboard/dashboard.html", "Dashboard", "Your personal reading overview.", "researcher", "dashboard", [link("Browse articles", "article_list"), link("My library", "my_library")]), name="dashboard"),
     path("articles/", preview("articles/article_list.html", "Articles", "Search and filter public article metadata.", "researcher", "articles", [link("Add article", "article_add"), link("Preview article details", "article_detail", 1)]), name="article_list"),
     path("articles/add/", preview("articles/article_form.html", "Add article", "Upload PDF or enter article information manually.", "researcher", "articles", [link("Back to articles", "article_list")]), name="article_add"),

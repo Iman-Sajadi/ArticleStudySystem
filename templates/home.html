@@ -5,16 +5,18 @@
     <h1 class="display-6 fw-bold">Read, organize and review scientific articles.</h1>
     <p class="lead text-secondary">A single workspace for your personal library, summaries, notes and collaboration.</p>
     <div class="d-flex flex-wrap gap-2">
-        <a class="btn btn-primary" href="{% url 'register' %}">Create account</a>
-        <a class="btn btn-outline-primary" href="{% url 'login' %}">Sign in</a>
+        <a data-guest-only class="btn btn-primary" href="{% url 'register' %}">Create account</a>
+        <a data-guest-only class="btn btn-outline-primary" href="{% url 'login' %}">Sign in</a>
+        <a data-workspace-link hidden class="btn btn-primary" href="{% url 'dashboard' %}">Open my workspace</a>
     </div>
 </section>
-<section aria-labelledby="preview-title" class="app-card p-4">
-    <h2 id="preview-title" class="h5">Temporary navigation previews</h2>
-    <p class="text-secondary">Step 4 only: explore the two workspace layouts without signing in. These links do not grant any real account access and will be removed when demo authentication is added.</p>
-    <div class="d-flex flex-wrap gap-2">
-        <a class="btn btn-outline-primary" href="{% url 'dashboard' %}">Researcher preview</a>
-        <a class="btn btn-outline-secondary" href="{% url 'management' %}">Admin preview</a>
+<section aria-labelledby="features-title" class="mb-4">
+    <h2 id="features-title" class="h4 mb-3">Your research, in one place</h2>
+    <div class="row g-3">
+        <div class="col-12 col-md-4"><article class="app-card p-4 h-100"><p class="eyebrow">01 · Organize</p><h3 class="h5">Personal library</h3><p class="text-secondary mb-0">Find articles, organize your reading list and track your progress.</p></article></div>
+        <div class="col-12 col-md-4"><article class="app-card p-4 h-100"><p class="eyebrow">02 · Study</p><h3 class="h5">Summaries & notes</h3><p class="text-secondary mb-0">Read PDFs, write summaries and keep your own research notes.</p></article></div>
+        <div class="col-12 col-md-4"><article class="app-card p-4 h-100"><p class="eyebrow">03 · Collaborate</p><h3 class="h5">Controlled sharing</h3><p class="text-secondary mb-0">Share articles and discuss findings with other researchers.</p></article></div>
     </div>
 </section>
+<p class="small text-secondary">Frontend course prototype. Use fictional information only; research features are being implemented in later steps.</p>
 {% endblock %}

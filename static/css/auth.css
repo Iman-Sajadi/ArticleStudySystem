@@ -1,0 +1,9 @@
+[hidden] { display: none !important; }
+#auth-gate { display: none; }
+html:not([data-layout-area="public"]):not([data-auth-ready="true"]) #auth-gate { display: block; }
+html:not([data-layout-area="public"]):not([data-auth-ready="true"]) .app-shell,
+html:not([data-layout-area="public"]):not([data-auth-ready="true"]) .app-header,
+html:not([data-layout-area="public"]):not([data-auth-ready="true"]) .app-footer { display: none !important; }
+.auth-card { max-width: 520px; }
+.auth-card a { color: var(--app-primary-dark); }
+.auth-card .form-control:focus { border-color: var(--app-primary-dark); box-shadow: 0 0 0 .2rem rgba(21,94,117,.15); }
