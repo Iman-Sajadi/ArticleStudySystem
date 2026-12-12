@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/library.css' %}">{% endblock %}
+{% block content %}
+<section id="library-workspace" data-page="detail" data-entry-id="{{ request.resolver_match.kwargs.entry_id|default:0 }}" data-list-url="{% url 'my_library' %}" data-article-url="{% url 'article_detail' 0 %}">
+  <div class="mb-4"><p class="eyebrow mb-2">Research workspace</p><h1 class="h2 fw-bold">Library article</h1><p class="text-secondary">Your personal reading record.</p><a href="{% url 'my_library' %}" class="btn btn-outline-primary btn-sm">Back to library</a></div>
+  <div id="library-message" class="alert" role="status" aria-live="polite" hidden></div><div id="library-loading" class="app-card p-4" role="status">Loading library entry…</div>
+  <div id="library-content" hidden><div id="library-detail-panel" hidden>
+    <section class="app-card p-3 p-md-4 mb-3"><h2 id="library-title" class="h3 library-value"></h2><dl id="library-metadata"></dl><a id="library-public-link" class="btn btn-outline-primary btn-sm">Public article details</a></section>
+    <section class="app-card p-3 p-md-4 mb-3"><h2 class="h5">Reading status</h2><div id="library-detail-status"></div><p class="small text-secondary mt-2 mb-0">Move through Reading before switching between Queued and Finished.</p></section>
+    <section class="app-card p-3 p-md-4 mb-3"><h2 class="h5">Personal file and source</h2><form id="library-personal-form" novalidate>
+      <label for="library-source" class="form-label">Personal source URL (optional)</label><input id="library-source" type="url" class="form-control" placeholder="https://example.com/article"><a id="library-open-source" class="btn btn-outline-primary btn-sm mt-2" target="_blank" rel="noopener noreferrer" hidden>Open saved source</a>
+      <p class="small text-secondary mt-3 mb-2">PDF only · Maximum 10 MiB. File bytes are not uploaded or saved. Use non-sensitive test files only.</p><p id="library-file-info" class="library-value" aria-live="polite"></p><label for="library-file" class="form-label">Choose or replace PDF</label><input type="file" id="library-file" class="form-control" accept=".pdf,application/pdf">
+      <div class="d-flex flex-wrap gap-2 mt-3"><a id="library-preview" class="btn btn-outline-primary btn-sm" target="_blank" rel="noopener noreferrer" hidden>Preview selected PDF</a><button type="button" id="library-remove-file" class="btn btn-outline-danger btn-sm">Remove saved PDF</button><button type="button" id="library-keep-file" class="btn btn-outline-secondary btn-sm">Undo file change</button></div>
+      <button type="submit" class="btn btn-primary mt-3">Save personal information</button>
+    </form></section>
+    <section class="app-card p-3 p-md-4 mb-3"><h2 class="h5">Study workspace</h2><p class="text-secondary mb-0">PDF viewer, summaries and private notes will be completed in Step 9. Sharing and discussion will follow in Step 10.</p></section>
+    <section class="app-card p-3 p-md-4"><h2 class="h5">Remove from library</h2><p class="text-secondary">Deletes this personal entry and its dependent data, not the public article or another user's entry.</p><button id="library-delete" type="button" class="btn btn-outline-danger">Remove from library</button></section>
+  </div></div>
+</section>
+{% endblock %}
+{% block extra_js %}<script defer src="{% static 'js/library.js' %}"></script>{% endblock %}

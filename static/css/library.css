@@ -1,0 +1,9 @@
+/* Personal library: reuse the existing app design tokens. */
+#library-workspace [hidden] { display: none !important; }
+.library-card { border-left: 4px solid var(--app-primary); min-width: 0; }
+.library-value, .library-card p, #library-file-info { overflow-wrap: anywhere; white-space: pre-wrap; }
+.library-status { display: inline-block; font-weight: 600; font-size: .85rem; padding: .3rem .6rem; border-radius: .4rem; }
+.status-queued { color: #92400e; background: #fef3c7; }
+.status-reading { color: #155e75; background: #e0f7fa; }
+.status-finished { color: #166534; background: #dcfce7; }
+#library-workspace[aria-busy="true"] button { opacity: .7; }
