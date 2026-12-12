@@ -1,0 +1,46 @@
+<section id="study-workspace" class="app-card p-3 p-md-4 mb-3" aria-labelledby="study-heading">
+  <h2 class="h4" id="study-heading">Study workspace</h2>
+  <p class="text-secondary small">Read a local PDF while writing your own summary and private notes. Demo only: use fictional information and non-sensitive files.</p>
+  <div id="study-message" class="alert" role="status" aria-live="polite" hidden></div>
+  <div class="study-grid">
+    <section class="study-pane" aria-labelledby="study-pdf-heading">
+      <h3 id="study-pdf-heading" class="h5">PDF viewer</h3>
+      <p id="study-saved-file" class="small text-secondary library-value"></p>
+      <label for="study-pdf" class="form-label">Choose PDF to read</label>
+      <input id="study-pdf" class="form-control" type="file" accept=".pdf,application/pdf" disabled>
+      <p class="small text-secondary mt-2">PDF only · 10 MiB. This local preview does not change your saved attachment. Reselect after leaving or refreshing this page.</p>
+      <div id="study-pdf-message" class="small mb-2" role="status" aria-live="polite"></div>
+      <div class="d-flex flex-wrap gap-2 mb-2"><a id="study-pdf-open" class="btn btn-outline-primary btn-sm" target="_blank" rel="noopener noreferrer" hidden>Open in new tab</a><button type="button" id="study-pdf-close" class="btn btn-outline-secondary btn-sm" hidden>Close preview</button></div>
+      <div id="study-pdf-empty" class="study-empty">No PDF open. Select a local test PDF to begin reading.</div>
+      <iframe id="study-pdf-frame" title="Local article PDF preview" class="study-frame" hidden></iframe>
+      <p class="small text-secondary mt-2 mb-0">Use your browser’s built-in PDF controls. If embedded viewing is unavailable, open in a new tab.</p>
+    </section>
+    <section class="study-pane" aria-label="Article study tools">
+      <ul class="nav nav-tabs mb-3" id="study-tabs" role="tablist">
+        <li class="nav-item" role="presentation"><button class="nav-link active" id="study-info-tab" data-bs-toggle="tab" data-bs-target="#study-info" type="button" role="tab" aria-controls="study-info" aria-selected="true">Info</button></li>
+        <li class="nav-item" role="presentation"><button class="nav-link" id="study-summary-tab" data-bs-toggle="tab" data-bs-target="#study-summary" type="button" role="tab" aria-controls="study-summary" aria-selected="false">Summary</button></li>
+        <li class="nav-item" role="presentation"><button class="nav-link" id="study-notes-tab" data-bs-toggle="tab" data-bs-target="#study-notes" type="button" role="tab" aria-controls="study-notes" aria-selected="false">Notes</button></li>
+      </ul>
+      <div class="tab-content">
+        <div class="tab-pane fade show active" id="study-info" role="tabpanel" aria-labelledby="study-info-tab" tabindex="0"><dl id="library-metadata"></dl><a id="library-public-link" class="btn btn-outline-primary btn-sm">Public article details</a></div>
+        <div class="tab-pane fade" id="study-summary" role="tabpanel" aria-labelledby="study-summary-tab" tabindex="0">
+          <h3 class="h5">My summary</h3><p class="small text-secondary">One summary per library entry. Only you can edit it.</p>
+          <form id="study-summary-form" novalidate><fieldset id="study-summary-fields" disabled>
+            <label for="study-summary-text" class="form-label">Summary text</label><textarea id="study-summary-text" class="form-control" rows="9" required placeholder="Write your own summary..."></textarea>
+            <p id="study-summary-date" class="small text-secondary mt-2"></p>
+            <label for="study-attachment" class="form-label">Summary attachment (optional)</label><input id="study-attachment" type="file" class="form-control" accept=".pdf,.txt,.docx,application/pdf,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+            <p class="small text-secondary mt-2">PDF, TXT or DOCX · 5 MiB. Only file metadata is saved in this demo.</p>
+            <p id="study-attachment-info" class="library-value" aria-live="polite"></p>
+            <div class="d-flex flex-wrap gap-2 mb-3"><a id="study-attachment-download" class="btn btn-outline-primary btn-sm" hidden>Download selected file</a><button id="study-attachment-remove" class="btn btn-outline-danger btn-sm" type="button">Remove attachment</button><button id="study-attachment-undo" class="btn btn-outline-secondary btn-sm" type="button">Undo attachment change</button></div>
+            <button type="submit" class="btn btn-primary">Save summary</button>
+          </fieldset></form>
+        </div>
+        <div class="tab-pane fade" id="study-notes" role="tabpanel" aria-labelledby="study-notes-tab" tabindex="0">
+          <h3 class="h5">Private notes</h3><p class="small text-secondary">Notes are never shared, even when the article is shared.</p>
+          <form id="study-note-form" novalidate><fieldset id="study-note-fields" disabled><label id="study-note-label" for="study-note-text" class="form-label">New note</label><textarea id="study-note-text" class="form-control" rows="4" required placeholder="Write a private note..."></textarea><div class="d-flex flex-wrap gap-2 mt-2"><button id="study-note-submit" class="btn btn-primary" type="submit">Add note</button><button id="study-note-cancel" class="btn btn-outline-secondary" type="button" hidden>Cancel edit</button></div></fieldset></form>
+          <p id="study-note-empty" class="study-empty mt-3" hidden>No private notes yet.</p><div id="study-note-list" class="d-grid gap-2 mt-3"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
