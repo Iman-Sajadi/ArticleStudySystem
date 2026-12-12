@@ -1,0 +1,6 @@
+#sharing-workspace [hidden] { display: none !important; }
+#sharing-workspace { min-width: 0; overflow-wrap: anywhere; }
+.sharing-card { border-left: 4px solid var(--app-primary); }
+.sharing-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.sharing-access { display: inline-block; padding: .35rem .65rem; border-radius: .4rem; background: #e0f7fa; color: #155e75; font-weight: 600; }
+#sharing-workspace[aria-busy="true"] button { opacity: .7; }

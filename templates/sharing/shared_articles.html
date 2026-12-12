@@ -1,4 +1,11 @@
 {% extends 'base.html' %}
+{% load static %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/sharing.css' %}">{% endblock %}
 {% block content %}
-    {% include 'components/page_placeholder.html' %}
+<section id="sharing-workspace" data-page="list" data-detail-url="{% url 'share_detail' 0 %}">
+  <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-4"><div><p class="eyebrow mb-2">Research workspace</p><h1 class="h2 fw-bold">Shared articles</h1><p class="text-secondary">Manage collaboration with other researchers.</p></div><a href="{% url 'my_library' %}" class="btn btn-primary">Share from my library</a></div>
+  <div id="sharing-message" class="alert" role="status" aria-live="polite" hidden></div><p id="sharing-loading" role="status">Loading shares…</p>
+  <div id="sharing-content" hidden><div class="app-card p-3 p-md-4 mb-3"><div class="d-flex flex-wrap gap-2 mb-3"><button type="button" id="sharing-received" class="btn btn-primary" aria-pressed="true">Received shares</button><button type="button" id="sharing-sent" class="btn btn-outline-primary" aria-pressed="false">Sent shares</button></div><div class="row g-3"><div class="col-md-8"><label for="sharing-search" class="form-label">Search shares</label><input type="search" id="sharing-search" class="form-control" placeholder="Article title or researcher"></div><div class="col-md-4"><label for="sharing-filter" class="form-label">Status</label><select id="sharing-filter" class="form-select"><option value="">All statuses</option><option value="active">Active</option><option value="revoked">Revoked</option></select></div></div></div><p id="sharing-count" class="text-secondary" aria-live="polite"></p><div id="sharing-list"></div><nav class="d-flex justify-content-center gap-2" aria-label="Share pages"><button id="sharing-prev" class="btn btn-outline-primary" type="button">Previous</button><button id="sharing-next" class="btn btn-outline-primary" type="button">Next</button></nav></div>
+</section>
 {% endblock %}
+{% block extra_js %}<script defer src="{% static 'js/sharing.js' %}"></script>{% endblock %}

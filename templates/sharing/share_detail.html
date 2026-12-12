@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/sharing.css' %}">{% endblock %}
+{% block content %}
+<section id="sharing-workspace" data-page="detail" data-id="{{ request.resolver_match.kwargs.share_id|default:0 }}" data-library-url="{% url 'library_detail' 0 %}">
+ <div class="mb-4"><p class="eyebrow mb-2">Research workspace</p><h1 class="h2 fw-bold">Shared article</h1><a href="{% url 'shared_articles' %}" class="btn btn-outline-primary btn-sm">Back to shared articles</a></div>
+ <div id="sharing-message" class="alert" role="status" aria-live="polite" hidden></div><p id="sharing-loading" role="status">Checking share access…</p>
+ <div id="sharing-content" hidden><section class="app-card p-3 p-md-4 mb-3 sharing-card"><p id="sharing-access" class="sharing-access"></p><h2 id="sharing-title" class="h3"></h2><p id="sharing-meta" class="text-secondary"></p><p id="sharing-doi"></p><h3 class="h6">Abstract</h3><p id="sharing-abstract" class="sharing-text"></p><div class="d-flex flex-wrap gap-2"><button id="sharing-add-library" type="button" class="btn btn-primary" hidden>Add to my library</button><a id="sharing-open-library" class="btn btn-outline-primary" hidden>Open my library entry</a></div></section>
+ <div class="row g-3 mb-3"><div class="col-xl-6"><section class="app-card p-3 p-md-4 h-100"><h2 class="h5">Shared article file</h2><p id="sharing-file" class="sharing-text"></p><a id="sharing-source" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm" hidden>Open shared source link</a></section></div><div class="col-xl-6"><section class="app-card p-3 p-md-4 h-100"><h2 class="h5">Owner's summary</h2><p id="sharing-summary-text" class="sharing-text"></p><p id="sharing-attachment" class="small text-secondary sharing-text"></p></section></div></div>
+ {% include 'sharing/collaboration_controls.html' %}</div>
+</section>
+{% endblock %}
+{% block extra_js %}<script defer src="{% static 'js/sharing.js' %}"></script>{% endblock %}
