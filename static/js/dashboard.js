@@ -1,7 +1,7 @@
 /* Dashboard: read-only projection of the existing v1 mock data contract. */
 (() => {
     'use strict';
-    const names = ['articles', 'library_entries', 'summaries', 'notes', 'shares', 'comments'];
+    const names = ['users', 'articles', 'library_entries', 'summaries', 'notes', 'shares', 'comments'];
     const labels = {queued: 'Queued', reading: 'Reading', finished: 'Finished'};
     const time = value => Number.isFinite(Date.parse(value)) ? Date.parse(value) : 0;
     const latest = record => record.updated_at || record.created_at;
@@ -13,7 +13,8 @@
         const mine = data.library_entries.filter(entry => entry.user_id === userId);
         const ownIds = new Set(mine.map(entry => entry.id));
         const own = records => records.filter(record => ownIds.has(record.library_entry_id));
-        const activeShares = data.shares.filter(share => share.is_active === true && entries.has(share.library_entry_id));
+        const activeUsers = new Set(data.users.filter(u => u.role === 'researcher' && u.is_active === true).map(u => u.id));
+        const activeShares = data.shares.filter(share => share.is_active === true && activeUsers.has(entries.get(share.library_entry_id)?.user_id) && activeUsers.has(share.recipient_id));
         const sent = own(activeShares);
         const received = activeShares.filter(share => share.recipient_id === userId && !ownIds.has(share.library_entry_id));
         const visibleIds = new Set([...ownIds, ...received.map(share => share.library_entry_id)]);

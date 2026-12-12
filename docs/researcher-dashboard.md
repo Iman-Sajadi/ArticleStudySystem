@@ -27,3 +27,6 @@ Read-only frontend overview for the signed-in researcher. Reuses Step 5 DemoAuth
 
 ## Limitations
 No real authentication, file reading, API, database or mutation operations in this dashboard. Linked add/article/library/sharing features are implemented in later steps. No full audit trail. The dashboard is an auxiliary overview, not an additional business requirement or a change to the JSON contract.
+
+## Step 11 integration
+Active shares sent/received now require both owner and recipient to be active researcher accounts, in addition to the Share is_active flag. Deactivation preserves stored records; access resumes when both accounts are active unless the share was explicitly revoked. R-04 intentionally counts the stored active flag of records created in range (see administration-and-reports.md).

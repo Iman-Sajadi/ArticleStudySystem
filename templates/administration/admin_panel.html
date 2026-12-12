@@ -1,4 +1,19 @@
 {% extends 'base.html' %}
+{% load static %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/administration.css' %}">{% endblock %}
 {% block content %}
-    {% include 'components/page_placeholder.html' %}
+<section id="admin-workspace" data-page="{{ active_nav }}" data-articles-url="{% url 'manage_articles' %}">
+  <p class="eyebrow mb-2">Administration</p>
+  <h1 class="h2 fw-bold">{{ page_title }}</h1>
+  <p class="text-secondary">{{ page_description }}</p>
+  <div id="admin-message" class="alert" role="status" aria-live="polite" hidden></div>
+  <div id="admin-loading" class="app-card p-4" role="status">Loading management data…</div>
+  <div id="admin-content" hidden>
+    {% if active_nav == 'overview' %}{% include 'administration/components/admin_overview.html' %}
+    {% elif active_nav == 'users' %}{% include 'administration/components/users.html' %}
+    {% elif active_nav == 'categories' %}{% include 'administration/components/categories.html' %}
+    {% elif active_nav == 'reports' %}{% include 'administration/components/reports.html' %}{% endif %}
+  </div>
+</section>
 {% endblock %}
+{% block extra_js %}<script defer src="{% static 'js/administration.js' %}"></script>{% endblock %}

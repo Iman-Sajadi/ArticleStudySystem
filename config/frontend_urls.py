@@ -36,7 +36,7 @@ urlpatterns = [
     path("management/", preview("administration/admin_panel.html", "Management overview", "Administrative workspace.", "admin", "overview", [link("Manage users", "manage_users"), link("Categories", "manage_categories"), link("Reports", "manage_reports")]), name="management"),
     path("management/users/", preview("administration/admin_panel.html", "Manage users", "View and activate or deactivate accounts.", "admin", "users"), name="manage_users"),
     path("management/categories/", preview("administration/admin_panel.html", "Manage categories", "Maintain the article categories.", "admin", "categories"), name="manage_categories"),
-    path("management/reports/", preview("administration/admin_panel.html", "Reports", "Reports R-01 to R-04 will be calculated from mock records.", "admin", "reports"), name="manage_reports"),
+    path("management/reports/", preview("administration/admin_panel.html", "Reports", "Calculate reports R-01 to R-04 from current demo records.", "admin", "reports"), name="manage_reports"),
     path("management/articles/", preview("articles/article_list.html", "Manage article metadata", "Administrative access to public article metadata.", "admin", "articles", [link("Preview article edit", "manage_article_edit", 1)]), name="manage_articles"),
-    path("management/articles/<int:article_id>/edit/", preview("articles/article_form.html", "Edit article metadata", "Administrative metadata editing will be implemented later.", "admin", "articles", [link("Back to article management", "manage_articles")]), name="manage_article_edit"),
+    path("management/articles/<int:article_id>/edit/", preview("articles/article_form.html", "Edit article metadata", "Edit public bibliographic metadata.", "admin", "articles", [link("Back to article management", "manage_articles")]), name="manage_article_edit"),
 ]

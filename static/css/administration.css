@@ -1,0 +1,11 @@
+#admin-workspace { overflow-wrap: anywhere; }
+.admin-stat { border-top: 4px solid var(--app-primary); }
+.admin-stat-value { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; }
+.admin-bar-track { height: .75rem; background: #e2e8f0; border-radius: .4rem; overflow: hidden; }
+.admin-bar-fill { height: 100%; background: var(--app-primary-dark); }
+.admin-row { border: 1px solid var(--app-border); border-radius: .65rem; background: #fff; padding: 1rem; }
+.admin-row p { white-space: pre-wrap; }
+.admin-status { font-weight: 600; }
+.admin-status.active { color: #166534; }
+.admin-status.inactive { color: #991b1b; }
+#comment-moderation { scroll-margin-top: 1rem; }
