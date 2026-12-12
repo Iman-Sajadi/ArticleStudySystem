@@ -1,4 +1,16 @@
 {% extends 'base.html' %}
+{% load static %}
+{% block extra_css %}{% if active_nav == 'articles' %}<link rel="stylesheet" href="{% static 'css/articles.css' %}">{% endif %}{% endblock %}
 {% block content %}
+{% if active_nav == 'articles' %}
+<section id="article-workspace" data-page="detail" data-article-id="{{ request.resolver_match.kwargs.article_id|default:0 }}" data-list-url="{% url 'article_list' %}" data-edit-url="{% url 'article_edit' 0 %}" data-detail-url="{% url 'article_detail' 0 %}" data-entry-url="{% url 'library_detail' 0 %}">
+    <div class="mb-4"><p class="eyebrow mb-2">Research workspace</p><h1 class="h2 fw-bold">Article details</h1><p class="text-secondary">Public bibliographic information only.</p><a class="btn btn-outline-primary btn-sm" href="{% url 'article_list' %}">Back to articles</a></div>
+    <div id="article-message" class="alert" role="status" aria-live="polite" hidden></div>
+    <div id="article-loading" class="app-card p-4" role="status">Loading article details…</div>
+    <div id="article-content" hidden><article class="app-card p-3 p-md-4" id="article-detail-body"></article><p class="small text-secondary mt-3">Personal PDF, summary, notes and reading status belong to your library entry.</p></div>
+</section>
+{% else %}
     {% include 'components/page_placeholder.html' %}
+{% endif %}
 {% endblock %}
+{% block extra_js %}{% if active_nav == 'articles' %}<script defer src="{% static 'js/articles.js' %}"></script>{% endif %}{% endblock %}

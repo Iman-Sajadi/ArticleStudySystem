@@ -1,4 +1,26 @@
 {% extends 'base.html' %}
+{% load static %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/articles.css' %}">{% endblock %}
 {% block content %}
-    {% include 'components/page_placeholder.html' %}
+<section id="article-workspace" data-page="form" data-edit-mode="{% if request.resolver_match.url_name == 'article_add' %}false{% else %}true{% endif %}" data-article-id="{{ request.resolver_match.kwargs.article_id|default:0 }}" data-list-url="{% if layout_area == 'admin' %}{% url 'manage_articles' %}{% else %}{% url 'article_list' %}{% endif %}">
+    <div class="mb-4"><p class="eyebrow mb-2">{% if layout_area == 'admin' %}Administration{% else %}Research workspace{% endif %}</p><h1 class="h2 fw-bold">{{ page_title }}</h1><p class="text-secondary">Review the bibliographic information before saving.</p><a class="btn btn-outline-primary btn-sm" href="{% if layout_area == 'admin' %}{% url 'manage_articles' %}{% else %}{% url 'article_list' %}{% endif %}">Back to articles</a></div>
+    <div id="article-message" class="alert" role="status" aria-live="polite" hidden></div>
+    <div id="article-loading" class="app-card p-4" role="status">Loading article form…</div>
+    <div id="article-content" hidden>
+        <form id="metadata-form" class="app-card p-3 p-md-4 article-form" novalidate>
+            <div id="mode-controls" class="mb-4"><h2 class="h5">Add method</h2><div class="d-flex flex-wrap gap-2"><button id="mode-upload" class="btn btn-outline-primary" type="button" aria-pressed="false">Upload PDF</button><button id="mode-manual" class="btn btn-outline-primary" type="button" aria-pressed="false">Manual entry</button></div><p id="mode-hint" class="small text-secondary mt-2 mb-0"></p></div>
+            <div id="upload-controls" class="mb-4"><div id="pdf-drop" class="pdf-drop p-3 p-md-4"><label for="article-file" class="form-label fw-semibold">Choose or drop a PDF</label><input id="article-file" class="form-control" type="file" accept=".pdf,application/pdf" aria-describedby="pdf-help"><p id="pdf-help" class="small text-secondary mt-2">PDF only · maximum 10 MiB. File bytes are not uploaded or saved in this frontend demo. Use non-sensitive test files only.</p><p id="selected-file" class="article-value mb-2">No PDF selected.</p><div class="d-flex flex-wrap gap-2"><a id="preview-pdf" class="btn btn-outline-primary btn-sm" target="_blank" rel="noopener noreferrer" hidden>Preview PDF (temporary)</a><button type="button" class="btn btn-outline-secondary btn-sm" id="clear-pdf" hidden>Remove selection</button></div></div></div>
+            <h2 class="h5 mb-3">Article information</h2>
+            <div class="mb-3"><label class="form-label" for="article-title">Title *</label><input class="form-control" id="article-title" required></div>
+            <div class="mb-3"><label class="form-label" for="article-authors">Authors *</label><textarea class="form-control" id="article-authors" rows="3" required placeholder="One author per line"></textarea><small class="text-secondary">Separate authors by a new line or semicolon.</small></div>
+            <div class="row g-3 mb-3"><div class="col-12 col-md-6"><label class="form-label" for="article-year">Publication year *</label><input type="number" class="form-control" id="article-year" min="1" step="1" required></div><div class="col-12 col-md-6"><label class="form-label" for="article-category">Category</label><select class="form-select" id="article-category"></select></div></div>
+            <div class="mb-3"><label class="form-label" for="article-doi">DOI (optional)</label><input class="form-control" id="article-doi" placeholder="10.xxxx/example"></div>
+            <div class="mb-3"><label class="form-label" for="article-abstract">Abstract</label><textarea class="form-control" id="article-abstract" rows="5"></textarea></div>
+            <div id="personal-source" class="mb-3"><label class="form-label" for="source-url">Personal source link (optional)</label><input class="form-control" type="url" id="source-url" placeholder="https://example.com/article"><small class="text-secondary">The link and PDF reference belong to your personal library entry, not the public article.</small></div>
+            <p class="small text-secondary">* Required. Demo data only. Actual PDF metadata extraction and secure file storage are planned for the backend.</p>
+            <div class="d-flex flex-wrap gap-2"><button id="save-article" class="btn btn-primary" type="submit">Save and add to library</button><a class="btn btn-outline-secondary" href="{% if layout_area == 'admin' %}{% url 'manage_articles' %}{% else %}{% url 'article_list' %}{% endif %}">Cancel</a></div>
+        </form>
+    </div>
+</section>
 {% endblock %}
+{% block extra_js %}<script defer src="{% static 'js/articles.js' %}"></script>{% endblock %}
